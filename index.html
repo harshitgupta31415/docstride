@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180709"><title>Docstride · Word reports · Bloodstride Labs</title>
+<meta name="description" content="Write editable Word documents with headings, tables and page breaks from plain text."><base href="./">
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./lab.css">
+<script defer src="./github-stars.js"></script><script defer src="./volume.js"></script>
+<script type="module" src="./demo.mjs"></script>
+<link rel="stylesheet" href="./family.css"><script defer src="./family.js"></script>
+</head><body class="library">
+<div class="family" role="navigation" aria-label="Bloodstride projects">
+<a href="https://bloodstride-labs.vercel.app/"><svg aria-hidden="true" viewBox="0 0 20 26"><path fill="#ff4d37" d="M10 0C8 6 1 11 1 17a9 9 0 0018 0C19 11 12 6 10 0Z"/><path fill="#8a0c1c" d="M10 9v15c9-2 8-8 0-15Z"/></svg>Bloodstride Labs</a>
+<a href="https://bloodstride-labs.vercel.app/#measurements">Compare</a><a href="https://bloodstride-labs.vercel.app/contribute">Contribute</a>
+<select aria-label="Switch project"><option value="https://bloodstride-labs.vercel.app/#projects">All projects</option><option value="https://maskstride.vercel.app/" >Maskstride</option><option value="https://framegate.vercel.app/" >Framegate</option><option value="https://windowjoin.vercel.app/" >Windowjoin</option><option value="https://pulse-asgi.vercel.app/" >Pulse ASGI</option><option value="https://bloodstride-labs.vercel.app/runmask" >Runmask</option><option value="https://bloodstride-labs.vercel.app/peakstride" >Peakstride</option><option value="https://bloodstride-labs.vercel.app/bloodframe">Bloodframe</option><option value="https://bloodstride-labs.vercel.app/sheetstride">Sheetstride</option><option value="https://bloodstride-labs.vercel.app/docstride" selected>Docstride</option><option value="https://bloodstride-labs.vercel.app/pagestride">Pagestride</option><option value="https://bloodstride-labs.vercel.app/mathstride">Mathstride</option></select></div>
+<header><a href="#demo">Try it</a><a href="#guide">Format</a><a href="#install">Setup</a><a class="github-star" data-star-repo="Bloodstride-Labs/docstride" href="https://github.com/Bloodstride-Labs/docstride" aria-label="Star docstride on GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18l-6.2 3.1L7 14.2 2 9.3l6.9-1Z"/></svg>Star<small class="star-extra">on GitHub</small><span class="star-count" hidden></span></a></header>
+<main>
+<div class="hero3"><div><div class="eyeline">Word reports · Blood + WebAssembly</div>
+<h1>Docstride</h1><p>Write editable Word documents with headings, tables and page breaks from plain text.</p>
+<a class="primary" href="#demo">Try the example ↓</a><a href="https://github.com/Bloodstride-Labs/docstride#readme">Read the API ↗</a></div>
+<figure><canvas id="volume" tabindex="0" width="675" height="600" role="img" aria-label="Abstract animated red light waves"></canvas><button id="rotate" type="button">Pause motion</button></figure></div>
+<div class="features"><article><span class="eyeline">01</span><h3>Structure text</h3><p>Give each section a Word Heading 1 style.</p></article><article><span class="eyeline">02</span><h3>Build editable tables</h3><p>Turn tabbed lines into native Word cells.</p></article><article><span class="eyeline">03</span><h3>Control pagination</h3><p>Insert page breaks before major sections.</p></article></div>
+<h2 id="demo">Create a file</h2>
+<section class="quick"><p>Start a heading with # and a space. Use tabs to create a table. A line containing only --- starts a new page. The demo runs locally in this browser.</p>
+<label for="input">Document source</label>
+<textarea spellcheck="false" id="input" rows="7"># Weekly report
+Orders shipped from two regions.
+Region	Orders
+East	24
+West	16
+---
+# Notes
+Check stock on Friday.</textarea>
+<div class="actions"><button type="button" id="run" disabled>Download .docx</button><button type="button" id="tab">Insert tab</button><button id="reset" type="button">Reset example</button></div>
+<p id="status" role="status">Loading module…</p><div id="preview" class="scroll"></div></section>
+<section class="quick" id="guide"><h2>Input format</h2><p>UTF-8 text, up to 10,000 lines. Consecutive tabbed lines form a table with a consistent width of 2 to 16 cells. Separate tables with a blank line. The first row repeats as a header on later pages.</p>
+<p>Write-only export. The maximum input size is 1 MiB. Existing files cannot be opened here.</p></section>
+<section class="quick" id="install"><h2>Run locally</h2>
+<pre><code>git clone https://github.com/Bloodstride-Labs/docstride.git
+cd docstride
+node tests/check.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory web</code></pre>
+<p>Open localhost on port 8000. In the browser console, try</p>
+<pre><code>const {createDocstride} = await import('./docstride.mjs')
+const lib = await createDocstride()
+const file = lib.write(&quot;# Weekly report\nOrders shipped from two regions.\nRegion\tOrders\nEast\t24\nWest\t16\n---\n# Notes\nCheck stock on Friday.&quot;)</code></pre></section>
+<footer><a href="https://github.com/Bloodstride-Labs/docstride/discussions">Discussions ↗</a><a href="https://bloodstride-labs.vercel.app/contribute?project=docstride">Start contributing →</a></footer>
+</main></body></html>

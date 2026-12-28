@@ -9,24 +9,28 @@ export async function createDocstride(source = new URL('./docstride.wasm', impor
   const e = (wasm.instance ?? wasm).exports
   e.__wasm_call_ctors?.()
 
-  function write(text) {
+  function write(text,layout=new Uint32Array()) {
+    if(!(layout instanceof Uint32Array)||layout.length>19000)throw RangeError("Invalid section settings")
     if (typeof text !== 'string') throw TypeError('Expected a string')
     if (text.length === 0 || text.length > 1048576 || !text.isWellFormed()) throw RangeError('Expected 1–1,048,576 valid UTF-8 bytes')
     const bytes = new TextEncoder().encode(text)
     if (bytes.length > 1048576) throw RangeError('Input exceeds 1 MiB')
-    const ptr = e.blood_alloc(bytes.length,16)
+    const offset=Math.ceil(bytes.length/4)*4,size=offset+layout.byteLength
+    const ptr = e.blood_alloc(size,16)
     if (!ptr) throw RangeError('Insufficient memory')
     try {
       new Uint8Array(e.memory.buffer,ptr,bytes.length).set(bytes)
-      const length = e.ds_write(ptr,bytes.length,ptr,0)
+      new Uint32Array(e.memory.buffer,ptr+offset,layout.length).set(layout)
+      const encode=(p,n)=>e.ds_layout(ptr,bytes.length,ptr+offset,layout.length,p,n)
+      const length=encode(ptr,0)
       if (length <= 0) throw RangeError('Use UTF-8 and consistent column counts within each table (up to 16 columns).')
       const output = e.blood_alloc(length,16)
       if (!output) throw RangeError('Insufficient output memory')
       try {
-        if (e.ds_write(ptr,bytes.length,output,length) !== length) throw Error('Could not encode file')
+        if (encode(output,length) !== length) throw Error('Could not encode file')
         return new Uint8Array(e.memory.buffer,output,length).slice()
       } finally { e.blood_free(output,length) }
-    } finally { e.blood_free(ptr,bytes.length) }
+    } finally { e.blood_free(ptr,size) }
   }
   return {write}
 }
